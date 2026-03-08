@@ -23,6 +23,22 @@ Created by [Maksim Radaev](https://github.com/vflame6).
 - **STDIN/STDOUT support** — pipe targets in and results out for workflow integration
 - **Lightweight** — single binary, minimal dependencies, fast execution
 
+## Quick Start
+
+```bash
+# Install
+go install -v github.com/vflame6/leaker@latest
+
+# Search by email
+leaker email user@example.com
+
+# Search by domain with specific sources
+leaker domain example.com -s leakcheck,dehashed
+
+# JSONL output with verification
+leaker email user@example.com -j -V -o results.jsonl
+```
+
 ## How It Works
 
 Leaker takes a target (email, username, domain, keyword, or phone) and queries all configured sources in parallel. Each source runs as a goroutine, returning results through channels. Results are then:
@@ -55,16 +71,16 @@ When verification is enabled (`-V`), additional fields appear:
 | `hibp_count` | Number of times the password appears in HIBP breach corpus |
 | `hash_type` | Identified hash algorithm (md5, sha1, sha256, bcrypt, etc.) |
 
-## Use Cases
-
-- **Penetration testing** — check if target organization's credentials are exposed in breaches
-- **Red team assessments** — gather valid credentials for password spraying or targeted attacks
-- **OSINT investigations** — discover leaked data associated with a person or organization
-- **Security audits** — verify if employee credentials appear in known breaches
-- **Incident response** — check if compromised accounts have been exposed elsewhere
-
 ## Support
 
 Questions, issues, or feature requests? Open an issue on [GitHub](https://github.com/vflame6/leaker/issues).
 
 Follow development updates on [Telegram](https://t.me/vflame6).
+
+## Links
+
+- **GitHub:** [github.com/vflame6/leaker](https://github.com/vflame6/leaker)
+- **Releases:** [github.com/vflame6/leaker/releases](https://github.com/vflame6/leaker/releases)
+- **Issues:** [github.com/vflame6/leaker/issues](https://github.com/vflame6/leaker/issues)
+- **Author:** [Maksim Radaev](https://github.com/vflame6)
+
