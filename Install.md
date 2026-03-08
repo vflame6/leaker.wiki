@@ -76,7 +76,7 @@ However, most sources require API keys for full functionality. On first run, lea
 - **Linux/macOS:** `$HOME/.config/leaker/provider-config.yaml`
 - **Custom location:** Set via `LEAKER_PROVIDER_CONFIG` environment variable or `-p` flag
 
-See the [Configuration](configuration.md) page for details on setting up API keys.
+See the [Configuration](https://github.com/vflame6/leaker/wiki/Configuration) page for details on setting up API keys.
 
 ## Verify Installation
 
