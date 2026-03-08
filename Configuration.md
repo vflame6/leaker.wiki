@@ -130,3 +130,23 @@ leaker email test@example.com -v
 ```
 
 The `-v` flag shows which source each result came from, confirming active sources.
+
+## Adding New Sources
+
+Leaker has a modular source architecture. Each source implements the `Source` interface:
+
+```go
+type Source interface {
+    Run(context.Context, string, ScanType, *Session) <-chan Result
+    Name() string
+    UsesKey() bool
+    NeedsKey() bool
+    AddApiKeys([]string)
+    RateLimit() int
+}
+```
+
+To add a new source, create a new file in `runner/sources/` implementing this interface and register it in the `AllSources` slice in `runner/sources.go`.
+
+Contributions are welcome — open a PR on [GitHub](https://github.com/vflame6/leaker).
+
