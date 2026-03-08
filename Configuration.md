@@ -60,7 +60,7 @@ These sources work without any configuration:
 | [DeHashed](https://dehashed.com/) | API key | Paid subscription at dehashed.com |
 | [Hudson Rock](https://hudsonrock.com/) | Cavalier API key | Paid Cavalier API subscription |
 | [Intelligence X](https://intelx.io/) | `HOST:API_KEY` | Free tier available at intelx.io |
-| [LeakCheck](https://leakcheck.io/) | API key | Paid subscription at leakcheck.io |
+| [LeakCheck](https://leakcheck.io/?ref=486555) | API key | Paid subscription at leakcheck.io |
 | [Leak-Lookup](https://leak-lookup.com/) | API key | Paid subscription at leak-lookup.com |
 | [LeakSight](https://leaksight.com/) | Token | Paid subscription at leaksight.com |
 | [OSINTLeak](https://osintleak.com/) | API key | Paid subscription at osintleak.com |
