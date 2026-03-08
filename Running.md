@@ -2,7 +2,7 @@
 
 > Learn about running leaker with practical examples and expected output
 
-For all flags and options, see the [Usage](usage.md) page. This page covers common workflows with example commands and output.
+For all flags and options, see the [Usage](https://github.com/vflame6/leaker/wiki/Usage) page. This page covers common workflows with example commands and output.
 
 ## Basic Usage
 
