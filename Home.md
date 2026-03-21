@@ -6,22 +6,22 @@
 
 Leaker is a credential leak discovery tool that aggregates results from multiple breach databases and leak sources. Using passive online queries, it searches for exposed credentials by email, username, domain, keyword, or phone number.
 
-It only does passive queries — no direct interaction with targets. All requests go through source APIs, respecting their terms and rate limits. Useful for penetration testers and red teamers during OSINT phases.
+It only does passive queries - no direct interaction with targets. All requests go through source APIs, respecting their terms and rate limits. Useful for penetration testers and red teamers during OSINT phases.
 
 Created by [Maksim Radaev](https://github.com/vflame6).
 
 ## Features
 
-- **12 passive sources** — aggregates results from multiple breach databases for broad coverage
-- **5 search types** — email, username, domain, keyword, and phone number
-- **Credential verification** — optional HIBP password breach check and hash type identification (`-V`)
-- **Automatic deduplication** — removes duplicate results across sources
-- **Multiple output formats** — plain text and JSONL for pipeline integration
-- **Built-in rate limiting** — per-source rate limits to respect API quotas
-- **Proxy support** — route all traffic through an HTTP proxy
-- **Multi-key load balancing** — distribute requests across multiple API keys per source
-- **STDIN/STDOUT support** — pipe targets in and results out for workflow integration
-- **Lightweight** — single Go binary, no runtime dependencies
+- **12 passive sources** - aggregates results from multiple breach databases for broad coverage
+- **5 search types** - email, username, domain, keyword, and phone number
+- **Credential verification** - optional HIBP password breach check and hash type identification (`-V`)
+- **Automatic deduplication** - removes duplicate results across sources
+- **Multiple output formats** - plain text and JSONL for pipeline integration
+- **Built-in rate limiting** - per-source rate limits to respect API quotas
+- **Proxy support** - route all traffic through an HTTP proxy
+- **Multi-key load balancing** - distribute requests across multiple API keys per source
+- **STDIN/STDOUT support** - pipe targets in and results out for workflow integration
+- **Lightweight** - single Go binary, no runtime dependencies
 
 ## Quick Start
 
@@ -43,10 +43,10 @@ leaker email user@example.com -j -V -o results.jsonl
 
 Leaker takes a target (email, username, domain, keyword, or phone) and queries all configured sources in parallel. Each source runs as a goroutine, returning results through channels. Results are then:
 
-1. **Filtered** — only results containing the target string are kept (disable with `--no-filter`)
-2. **Deduplicated** — identical results from different sources are merged (disable with `--no-deduplication`)
-3. **Verified** (optional) — passwords are checked against HIBP, hashes are identified by format
-4. **Output** — results are written to stdout and/or a file in plain text or JSONL format
+1. **Filtered** - only results containing the target string are kept (disable with `--no-filter`)
+2. **Deduplicated** - identical results from different sources are merged (disable with `--no-deduplication`)
+3. **Verified** (optional) - passwords are checked against HIBP, hashes are identified by format
+4. **Output** - results are written to stdout and/or a file in plain text or JSONL format
 
 ## Result Fields
 
