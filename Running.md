@@ -109,7 +109,7 @@ leaker email user@example.com -o results.txt --overwrite
 
 ### JSONL Output
 
-Output results as one JSON object per line — ideal for parsing and pipeline integration:
+Output results as one JSON object per line - ideal for parsing and pipeline integration:
 
 ```bash
 leaker email user@example.com -j
@@ -141,7 +141,7 @@ leaker email user@example.com -v
 
 ### Quiet Mode
 
-Suppress the banner and info messages — print only results:
+Suppress the banner and info messages - print only results:
 
 ```bash
 leaker email user@example.com -q
@@ -167,8 +167,8 @@ email:user@example.com, hash:5f4dcc3b5aa765d61d8327deb882cf99, database:LinkedIn
 
 The verification feature:
 
-- **HIBP password check** — queries the Pwned Passwords API using k-anonymity (only the first 5 chars of the SHA-1 hash are sent). Returns how many times the password has appeared in known breaches.
-- **Hash identification** — identifies the hash algorithm by format. Supports: md5, sha1, sha256, sha512, bcrypt, md5crypt, sha256crypt, sha512crypt, and argon2.
+- **HIBP password check** - queries the Pwned Passwords API using k-anonymity (only the first 5 chars of the SHA-1 hash are sent). Returns how many times the password has appeared in known breaches.
+- **Hash identification** - identifies the hash algorithm by format. Supports: md5, sha1, sha256, sha512, bcrypt, md5crypt, sha256crypt, sha512crypt, and argon2.
 
 ## Pipeline Integration
 
