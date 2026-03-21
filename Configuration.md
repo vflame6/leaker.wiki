@@ -96,7 +96,7 @@ Not all sources support all search types. The table below shows which search typ
 |--------|:-----:|:--------:|:------:|:-------:|:-----:|
 | BreachDirectory | ✅ | ✅ | ✅ | ✅ | ✅ |
 | DeHashed | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Hudson Rock | ✅ | ✅ | ✅ | — | — |
+| Hudson Rock | ✅ | ✅ | ✅ | - | - |
 | Intelligence X | ✅ | ✅ | ✅ | ✅ | ✅ |
 | LeakCheck | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Leak-Lookup | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -105,7 +105,7 @@ Not all sources support all search types. The table below shows which search typ
 | ProxyNova | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Snusbase | ✅ | ✅ | ✅ | ✅ | ✅ |
 | WeLeakInfo | ✅ | ✅ | ✅ | ✅ | ✅ |
-| WhiteIntel | ✅ | ✅ | ✅ | — | — |
+| WhiteIntel | ✅ | ✅ | ✅ | - | - |
 
 Sources that don't support a given search type will fall back to the closest available type (usually username) to maximize coverage.
 
@@ -148,5 +148,4 @@ type Source interface {
 
 To add a new source, create a new file in `runner/sources/` implementing this interface and register it in the `AllSources` slice in `runner/sources.go`.
 
-Contributions are welcome — open a PR on [GitHub](https://github.com/vflame6/leaker).
-
+Contributions are welcome - open a PR on [GitHub](https://github.com/vflame6/leaker).
