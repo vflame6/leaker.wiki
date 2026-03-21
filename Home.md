@@ -6,11 +6,11 @@
 
 Leaker is a credential leak discovery tool that aggregates results from multiple breach databases and leak sources. Using passive online queries, it searches for exposed credentials by email, username, domain, keyword, or phone number.
 
-Leaker is built for one thing — passive leak enumeration — and it does that well. It complies with all source API terms and usage restrictions. The passive model guarantees speed and stealth, making it valuable for penetration testers, red teamers, and security researchers conducting OSINT assessments.
+It only does passive queries — no direct interaction with targets. All requests go through source APIs, respecting their terms and rate limits. Useful for penetration testers and red teamers during OSINT phases.
 
 Created by [Maksim Radaev](https://github.com/vflame6).
 
-## Features and Capabilities
+## Features
 
 - **12 passive sources** — aggregates results from multiple breach databases for broad coverage
 - **5 search types** — email, username, domain, keyword, and phone number
@@ -21,7 +21,7 @@ Created by [Maksim Radaev](https://github.com/vflame6).
 - **Proxy support** — route all traffic through an HTTP proxy
 - **Multi-key load balancing** — distribute requests across multiple API keys per source
 - **STDIN/STDOUT support** — pipe targets in and results out for workflow integration
-- **Lightweight** — single binary, minimal dependencies, fast execution
+- **Lightweight** — single Go binary, no runtime dependencies
 
 ## Quick Start
 
@@ -83,4 +83,3 @@ Follow development updates on [Telegram](https://t.me/vflame6).
 - **Releases:** [github.com/vflame6/leaker/releases](https://github.com/vflame6/leaker/releases)
 - **Issues:** [github.com/vflame6/leaker/issues](https://github.com/vflame6/leaker/issues)
 - **Author:** [Maksim Radaev](https://github.com/vflame6)
-
