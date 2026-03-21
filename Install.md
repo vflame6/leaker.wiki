@@ -69,7 +69,7 @@ source $HOME/.zshrc
 
 ## Post-Install Configuration
 
-Leaker works immediately after installation — sources that don't require API keys (ProxyNova, Hudson Rock free tier) are available out of the box.
+Leaker works immediately after installation - sources that don't require API keys (ProxyNova, Hudson Rock free tier) are available out of the box.
 
 However, most sources require API keys for full functionality. On first run, leaker generates a `provider-config.yaml` file at:
 
