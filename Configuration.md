@@ -63,7 +63,7 @@ These sources work without any configuration:
 | [LeakCheck](https://leakcheck.io/?ref=486555) | API key | Paid subscription at leakcheck.io |
 | [Leak-Lookup](https://leak-lookup.com/) | API key | Paid subscription at leak-lookup.com |
 | [LeakSight](https://leaksight.com/) | Token | Paid subscription at leaksight.com |
-| [OSINTLeak](https://osintleak.com/) | API key | Paid subscription at osintleak.com |
+| [OSINTLeak](https://app.osintleak.com/auth/signup?referral_code=FLAME6) | API key | Paid subscription at osintleak.com |
 | [Snusbase](https://snusbase.com/) | Activation code | Paid subscription at snusbase.com |
 | [WeLeakInfo](https://weleakinfo.io/) | `PUBLIC_KEY:PRIVATE_KEY` | Paid subscription at weleakinfo.io |
 | [WhiteIntel](https://whiteintel.io/) | API key | Paid subscription at whiteintel.io |
