@@ -8,7 +8,7 @@ Leaker is a credential leak discovery tool that aggregates results from multiple
 
 It only does passive queries - no direct interaction with targets. All requests go through source APIs, respecting their terms and rate limits. Useful for penetration testers and red teamers during OSINT phases.
 
-Created by [Maksim Radaev](https://github.com/vflame6).
+Created by Maksim Radaev/[@vflame6](https://github.com/vflame6).
 
 ## Features
 
@@ -82,4 +82,4 @@ Follow development updates on [Telegram](https://t.me/vflame6).
 - **GitHub:** [github.com/vflame6/leaker](https://github.com/vflame6/leaker)
 - **Releases:** [github.com/vflame6/leaker/releases](https://github.com/vflame6/leaker/releases)
 - **Issues:** [github.com/vflame6/leaker/issues](https://github.com/vflame6/leaker/issues)
-- **Author:** [Maksim Radaev](https://github.com/vflame6)
+- **Author:** Maksim Radaev/[@vflame6](https://github.com/vflame6)
