@@ -61,6 +61,7 @@ These sources work without any configuration:
 | [Hudson Rock](https://hudsonrock.com/) | Cavalier API key | Paid Cavalier API subscription |
 | [Intelligence X](https://intelx.io/) | `HOST:API_KEY` | Free tier available at intelx.io |
 | [LeakCheck](https://leakcheck.io/?ref=486555) | API key | Paid subscription at leakcheck.io |
+| [LeakRadar](https://leakradar.io/) | API key | Paid subscription at leakradar.io               |
 | [Leak-Lookup](https://leak-lookup.com/) | API key | Paid subscription at leak-lookup.com |
 | [LeakSight](https://leaksight.com/) | Token | Paid subscription at leaksight.com |
 | [OSINTLeak](https://app.osintleak.com/auth/signup?referral_code=FLAME6) | API key | Paid subscription at osintleak.com |
