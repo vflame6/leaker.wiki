@@ -17,14 +17,30 @@ leaker email user@example.com
    / /__  ____ _/ /_____  _____
   / / _ \/ __ `/ //_/ _ \/ ___/
  / /  __/ /_/ / ,< /  __/ /
-/_/\___/\__,_/_/|_|\___/_/ v1.9.0
+/_/\___/\__,_/_/|_|\___/_/ v1.9.1
 
 Made by Maksim Radaev (@vflame6)
 
 [INFO] Loading provider config from /home/user/.config/leaker/provider-config.yaml
 [WARN] 4 of 17 sources active; 13 skipped (no key)
 [INFO] Enumerating leaks for user@example.com
-[INFO] Saving results to the local database /home/user/.config/leaker/leaker.db (disable with --no-write-db)
+[INFO] Saving results to the local database /home/user/.config/leaker/leaker.db
+email:user@example.com, password:hunter2
+email:user@example.com, username:johndoe, hash:5f4dcc3b5aa765d61d8327deb882cf99
+[INFO] Found 2 leaks for user@example.com in 1.2s
+```
+
+Results go to STDOUT; the messages go to STDERR.
+
+### See What Each Source Did
+
+Add `--stats` for a table of every source's status after each target:
+
+```bash
+leaker email user@example.com --stats
+```
+
+```
 email:user@example.com, password:hunter2
 email:user@example.com, username:johndoe, hash:5f4dcc3b5aa765d61d8327deb882cf99
 SOURCE           STATUS   FETCHED  KEPT  REQUESTS  CREDITS   TIME
@@ -37,7 +53,7 @@ proxynova        ok       1 of 1   0     1         -         820ms
 [INFO] Found 2 leaks for user@example.com in 1.2s
 ```
 
-Results go to STDOUT; the messages and the table go to STDERR. The table has a row for every selected source (shortened here). See [Usage](https://github.com/vflame6/leaker/wiki/Usage#summary-table) for its columns and statuses.
+The table goes to STDERR, with a row for every selected source (shortened here). See [Usage](https://github.com/vflame6/leaker/wiki/Usage#summary-table) for its columns and statuses.
 
 ### Search by Username
 
@@ -79,7 +95,7 @@ leaker phone "+1 (555) 234-1096"
 leaker email -l emails.txt
 ```
 
-Every line is one target; lines that are not valid for the search type are skipped with a message. Targets are written in the order of the file, each with its own table. Up to 10 targets are in progress at once; change it with `-t`:
+Every line is one target; lines that are not valid for the search type are skipped with a message. Targets are written in the order of the file (with `--stats`, each with its own table). Up to 10 targets are in progress at once; change it with `-t`:
 
 ```bash
 leaker email -l emails.txt -t 4
@@ -139,7 +155,7 @@ whiteintel       missing     email username domain                5s        5000
 
 ## Getting More Results
 
-By default each source fetches up to 1000 records in up to 3 requests per target, and Intelligence X reads up to 10 files. When results are left behind, a notice says so:
+By default each source fetches up to 1000 records in up to 10 requests per target (for Intelligence X, 10 file reads). When results are left behind, a notice says so:
 
 ```
 [WARN] dehashed: 1000 of 4213 fetched; raise --max-results or use --all
@@ -155,7 +171,7 @@ leaker domain example.com --all
 leaker domain example.com --all --max-requests 10   # everything, but at most 10 requests per source
 ```
 
-Requests can cost API credits: `--max-requests` is the guard, and the `CREDITS` column shows what the APIs report.
+Requests can cost API credits: `--max-requests` is the guard, and the `CREDITS` column of `--stats` shows what the APIs report.
 
 ## Output Options
 
@@ -233,7 +249,7 @@ email:user@example.com, username:johndoe, hash:5f4dcc3b5aa765d61d8327deb882cf99
 
 ### Per-Source Statistics
 
-Save every target's table as JSON, then query it:
+Print every target's table with `--stats`, or save the tables as JSON and query them:
 
 ```bash
 leaker email -l emails.txt --stats-file run.json

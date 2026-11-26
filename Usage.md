@@ -42,13 +42,14 @@ Flags:
   -N, --no-rate-limit             Disable rate limiting (DANGER)
   -t, --threads=10                Targets to search at the same time
   --max-results=1000              Records to fetch per source and target at most
-  --max-requests=3                Search requests per source and target at most, to spare API credits
+  --max-requests=10               Search requests per source and target at most, to spare API credits
   --all                           Fetch every record up to each API's cap (lifts --max-results, and --max-requests unless given)
   -j, --json                      Output results as JSONL (one JSON object per line)
   --no-deduplication              Disable deduplication of results across sources
   --no-filter                     Disable results filtering, include every result
   -o, --output=FILE               File to write output to
   --overwrite                     Force overwrite of existing output file
+  --stats                         Print a table of every source's status after each target
   --stats-file=FILE               Write the per-source table of every target to FILE as JSON
   -p, --provider-config=FILE      Provider config file
   --proxy=STRING                  Proxy URL for every request (default: HTTP_PROXY/HTTPS_PROXY from the environment)
@@ -101,7 +102,7 @@ A target argument that names an existing file is read as a list too. Every line 
 | Flag | Short | Description |
 |------|-------|-------------|
 | `--max-results` | | Records to fetch per source and target at most (default 1000) |
-| `--max-requests` | | Search requests (pages) per source and target at most (default 3), a guard for API credits. Intelligence X counts file reads, and reads 10 files per target unless you give this flag |
+| `--max-requests` | | Search requests (pages) per source and target at most (default 10), a guard for API credits. Intelligence X counts file reads |
 | `--all` | | Fetch everything each API serves: lifts `--max-results`, and `--max-requests` unless you give it too |
 | `--threads` | `-t` | Targets in progress at once (default 10) |
 
@@ -126,6 +127,7 @@ When a source leaves records behind, leaker prints a notice saying how many were
 | `--verbose` | `-v` | Include the source name in each result line |
 | `--metadata` | `-M` | Include the breached database name in plain output |
 | `--quiet` | `-q` | Print results only: no banner, messages or summary tables |
+| `--stats` | | Print every target's summary table |
 | `--stats-file` | | Save every target's summary table as JSON |
 | `--no-color` | | Disable colored output |
 
@@ -171,7 +173,7 @@ Requests answered with 429, 502, 503 or 504 are retried up to three times with b
 
 ## Summary Table
 
-After each target, leaker prints a table to STDERR (not with `-q`):
+With `--stats`, leaker prints a table to STDERR after each target (not with `-q`):
 
 ```
 SOURCE      STATUS     FETCHED       KEPT  REQUESTS  CREDITS  TIME
@@ -210,7 +212,7 @@ A target that every source failed to search is reported as an error, never as "F
 
 ```json
 {
-  "version": "v1.9.0",
+  "version": "v1.9.1",
   "type": "email",
   "started": "2026-11-26T12:00:00Z",
   "time_ms": 2310,

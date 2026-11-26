@@ -17,7 +17,7 @@ The cask installs the binary, the shell completions for bash, zsh and fish, and 
 
 ### Docker
 
-Multi-arch images (linux/amd64, linux/arm64) are published to the GitHub Container Registry, tagged with the release (for example `v1.9.0`) and `latest`:
+Multi-arch images (linux/amd64, linux/arm64) are published to the GitHub Container Registry, tagged with the release (for example `v1.9.1`) and `latest`:
 
 ```bash
 docker run --rm -v leaker:/home/app ghcr.io/vflame6/leaker email user@example.com
@@ -55,7 +55,7 @@ sudo apk add --allow-untrusted leaker_*_linux_amd64.apk  # Alpine
 
 Download the archive for your platform from the [Releases](https://github.com/vflame6/leaker/releases) page: `.tar.gz` for macOS and Linux, `.zip` for Windows, for amd64, arm64 and (Linux, Windows) 386.
 
-1. Check it against `leaker_<version>_checksums.txt`, e.g. `shasum -a 256 -c --ignore-missing leaker_1.9.0_checksums.txt`
+1. Check it against `leaker_<version>_checksums.txt`, e.g. `shasum -a 256 -c --ignore-missing leaker_1.9.1_checksums.txt`
 2. Extract it: the archive holds `leaker`, `README.md`, `LICENSE`, `completions/` and `manpages/leaker.1.gz`
 3. Move `leaker` to a directory in your PATH
 
@@ -92,7 +92,7 @@ leaker --version
 Or build a Docker image from source:
 
 ```bash
-docker build --build-arg VERSION=v1.9.0 -t leaker .
+docker build --build-arg VERSION=v1.9.1 -t leaker .
 docker run --rm -v leaker:/home/app leaker email user@example.com
 ```
 

@@ -143,7 +143,7 @@ Every source waits at least its interval between two of its requests (pages and 
 | Flare | 1s | 10000 | - | Cursor paging |
 | Have I Been Ransomed? | 1s | - | - | Every page counts against the key's quota |
 | Hudson Rock | 100ms | - | - | One answer |
-| Intelligence X | 1s | 100 | 1000 | Reads 10 files per target unless `--max-requests` is given; free keys get up to 200 records |
+| Intelligence X | 1s | 100 | 1000 | Every file read counts as a request (10 per target by default); free keys get up to 200 records |
 | LeakCheck | 333ms | 1000 | - | Offsets up to 2,500, so up to 3,000 records; shows the quota left |
 | LeakRadar | 200ms | 100 | - | 1000 per page for domains; shows the auto-unlock points used |
 | Leak-Lookup | 1s | - | - | One answer |
@@ -198,13 +198,11 @@ After adding your keys, check which sources are ready:
 leaker sources
 ```
 
-The `KEY` column shows `configured`, `missing`, `optional` (works without a key) or `not needed`. The table after each search also shows a source's status, for example `auth` when its key is refused:
+The `KEY` column shows `configured`, `missing`, `optional` (works without a key) or `not needed`. A test search with `--stats` shows each source's status, for example `auth` when its key is refused, and `-v` shows which source each result came from:
 
 ```bash
-leaker email test@example.com -v
+leaker email test@example.com --stats -v
 ```
-
-The `-v` flag shows which source each result came from.
 
 ## Adding New Sources
 

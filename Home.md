@@ -14,8 +14,8 @@ Created by Maksim Radaev/[@vflame6](https://github.com/vflame6).
 
 - **17 passive sources** - aggregates results from multiple breach databases for broad coverage, plus a local cache of everything found before
 - **5 search types** - email, username, domain, keyword and phone number; each source runs only the types its API can search
-- **Per-source summary** - after each target, a table shows every source's status (`ok`, `truncated`, `no key`, `auth`, `quota`, ...), records fetched and kept, requests, credits and time; `--stats-file` saves it as JSON
-- **Pagination with a credit guard** - up to `--max-results` records (default 1000) in up to `--max-requests` requests (default 3; IntelX reads 10 files) per source and target, or everything with `--all`; a notice says when results were left behind and how to get them
+- **Per-source summary** - with `--stats`, a table after each target shows every source's status (`ok`, `truncated`, `no key`, `auth`, `quota`, ...), records fetched and kept, requests, credits and time; `--stats-file` saves it as JSON
+- **Pagination with a credit guard** - up to `--max-results` records (default 1000) in up to `--max-requests` requests (default 10; IntelX counts file reads) per source and target, or everything with `--all`; a notice says when results were left behind and how to get them
 - **Parallel targets** - every source works through the target list at its own pace, up to `-t` targets at a time (default 10)
 - **Reliable requests** - 429, 502, 503 and 504 are retried with backoff (honouring `Retry-After`), connections are reused, and redirects are never followed, so API keys never reach another host
 - **Automatic deduplication** - removes duplicate results across sources
@@ -60,7 +60,7 @@ Leaker reads the targets (an argument, a file with `-l`, or STDIN) and hands eac
 3. **Filter** - only results that match the target are kept: the same email, an address or URL in the searched domain, the same phone number, or text containing the username or keyword (disable with `--no-filter`).
 4. **Deduplicate** - identical records from different sources are kept once (disable with `--no-deduplication`).
 5. **Store** - new results are saved to the local SQLite database (disable with `--no-write-db`), so `-s local` can find them later without spending API credits.
-6. **Output** - results are written to stdout and/or a file in plain text or JSONL, followed by the target's summary table and any truncation notice.
+6. **Output** - results are written to stdout and/or a file in plain text or JSONL, followed by any truncation notice and, with `--stats`, the target's summary table.
 
 Targets are written in input order. Fast sources do not wait for slow ones, and `-t` caps how many targets are in progress at once.
 
